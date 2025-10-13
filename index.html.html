@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quicken Data Protection Solutions</title>
+    <link rel="icon" type="image/png" href="Quicken_Icon_01.png">
+    
+    <style>
+        /* --- Global Styles --- */
+        :root {
+            --primary-color: #3816CC;
+            --secondary-color: #6c757d;
+            --dark-blue: #1a2533;
+            --light-gray: #f4f7f6;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: linear-gradient(-45deg, #eef1f5, #e6e9f0, #f4f7f6, #e9edf2);
+            background-size: 400% 400%;
+            animation: gradientAnimation 20s ease infinite;
+        }
+        
+        /* --- Cursor Spotlight Style --- */
+        .cursor-spotlight {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(56, 22, 204, 0.15) 0%, rgba(56, 22, 204, 0) 60%);
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            transition: width 0.3s ease, height 0.3s ease;
+        }
+        
+        .cursor-spotlight.interactive {
+            width: 250px;
+            height: 250px;
+        }
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 { color: var(--dark-blue); margin-bottom: 20px; }
+        section { padding: 60px 0; text-align: center; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .header {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid #eee;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        main { padding-top: 75px; }
+        
+        .logo-img {
+            height: 30px;
+            display: block;
+        }
+
+        .hero {
+            position: relative;
+            height: 500px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -1;
+            transform: translate(-50%, -50%);
+            background-size: cover;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(26, 37, 51, 0.6);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 { font-size: 3em; margin-bottom: 10px; color: #fff; animation: fadeInUp 0.8s ease-out; }
+        .hero-content p { font-size: 1.2em; margin-bottom: 30px; animation: fadeInUp 0.8s ease-out 0.2s; animation-fill-mode: both; }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 14px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border: 1px solid transparent;
+        }
+        .cta-button:hover {
+            background-color: #fff;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+        
+        .cta-secondary {
+            background-color: var(--secondary-color);
+        }
+        .cta-secondary:hover {
+            background-color: #fff;
+            color: var(--secondary-color);
+            border: 1px solid var(--secondary-color);
+        }
+
+        #features {
+            background-color: #fff;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .feature-card {
+            background-color: var(--light-gray);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .feature-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        .feature-card h3 {
+            font-size: 1.2em;
+            color: var(--primary-color);
+        }
+
+        #video-section {
+            background-color: var(--dark-blue);
+            color: #fff;
+        }
+        .video-content-wrapper { display: flex; align-items: center; gap: 50px; }
+        .video-column, .text-column { flex: 1; }
+        .text-column { text-align: left; }
+        .text-column h2 { color: #fff; font-size: 2.2em; }
+        .video-container { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+        
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; align-items: center; }
+        .pricing-card { background-color: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); display: flex; flex-direction: column; transition: all 0.3s ease; }
+        .pricing-card:hover { transform: scale(1.05); box-shadow: 0 10px 25px rgba(0,0,0,0.12); z-index: 10; }
+        .pricing-card.popular { border-top: 5px solid var(--primary-color); transform: scale(1.05); position: relative; z-index: 5; }
+        .popular-badge { background-color: var(--primary-color); color: #fff; font-size: 0.8em; font-weight: bold; padding: 5px 15px; border-radius: 15px; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); }
+        .pricing-card h3 { font-size: 1.5em; margin-bottom: 10px; }
+        .price { font-size: 2.5em; font-weight: bold; color: var(--dark-blue); }
+        .price span { font-size: 0.5em; font-weight: normal; color: #666; }
+        .offer-text { font-size: 0.9em; color: var(--primary-color); font-weight: bold; margin-bottom: 10px; }
+        .billing-cycle { font-style: italic; margin-top: 10px; }
+        .pricing-card ul { list-style: none; padding: 0; margin: 20px 0; flex-grow: 1; text-align: left; }
+        .pricing-card li { margin-bottom: 10px; padding-left: 20px; position: relative; }
+        .pricing-card li::before { content: '✓'; color: #28a745; position: absolute; left: 0; }
+        
+        @keyframes scrollMarquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        #testimonials { background-color: #fff; }
+        .testimonial-marquee-container {
+            overflow: hidden;
+            padding: 40px 0;
+            position: relative;
+        }
+        .testimonial-marquee-container:hover .testimonial-track {
+            animation-play-state: paused;
+        }
+        .testimonial-track {
+            display: flex;
+            width: calc(380px * 8); 
+            animation: scrollMarquee 40s linear infinite;
+        }
+        .testimonial-card {
+            width: 350px;
+            flex-shrink: 0;
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            padding: 30px;
+            margin: 0 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .stars { color: #ffc107; font-size: 1.5em; margin-bottom: 15px; }
+        .testimonial-quote { font-style: italic; color: #555; margin: 0 auto 20px auto; }
+        .testimonial-author { font-weight: bold; color: var(--dark-blue); }
+        .testimonial-author span { display: block; font-weight: normal; font-size: 0.9em; color: #777; }
+        
+        .footer {
+            background-color: var(--dark-blue);
+            color: #ddd;
+            padding: 50px 0;
+        }
+        .footer-container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; }
+        .footer-column { flex: 1; min-width: 200px; }
+        .footer-column h4 { color: #fff; margin-bottom: 15px; }
+        .footer-column ul { list-style: none; padding: 0; margin: 0; }
+        .footer-column ul li { margin-bottom: 10px; }
+        .footer-column a { color: #ddd; text-decoration: none; transition: color 0.3s; }
+        .footer-column a:hover { color: var(--primary-color); }
+        
+        /* ✨ MODIFIED: Social Icon Styles ✨ */
+        .social-icons {
+            display: flex;
+            gap: 20px;
+        }
+        .social-icons a svg {
+            width: 24px;
+            height: 24px;
+            fill: #ddd;
+            transition: fill 0.3s;
+        }
+        .social-icons a:hover svg {
+            fill: var(--primary-color);
+        }
+
+        .footer-bottom { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #444; font-size: 0.9em; color: #aaa; }
+
+        @media (max-width: 768px) {
+            .video-content-wrapper { flex-direction: column; }
+            .text-column { text-align: center; margin-top: 30px; }
+            .footer-container { flex-direction: column; text-align: center; }
+            .social-icons { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="cursor-spotlight"></div>
+
+    <header class="header">
+        <div class="container header-container">
+            <a href="https://www.quicken.com/" target="_blank">
+                <img src="Quicken logo.png" alt="Quicken Logo" class="logo-img">
+            </a>
+            <a href="https://myaccount.quicken.com/login" target="_blank" class="cta-button" style="padding: 10px 20px;">Get Started</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <video autoplay muted id="hero-background-video" class="hero-video"></video>
+            <div class="hero-overlay"></div> 
+            <div class="hero-content container">
+                <h1>Effortless Data Protection for Your Business</h1>
+                <p>Secure your digital assets with our automated, compliant, and intuitive platform. <br>Peace of mind is just a click away.</p>
+                <a href="#pricing" class="cta-button">View Our Plans</a>
+            </div>
+        </section>
+        
+        <section id="features">
+            <div class="container">
+                <h2>The Security You Need, The Simplicity You Want</h2>
+                <p style="max-width: 700px; margin: 0 auto 40px auto;">Our core features are designed to provide complete, automated protection for your most valuable asset: your data.</p>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>Automated Backups</h3>
+                        <p>Our system automatically backs up your critical data in real-time, ensuring you never lose a file again.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Ironclad Encryption</h3>
+                        <p>We use military-grade AES-256 encryption to protect your data both in transit and at rest.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌍</div>
+                        <h3>Global Compliance</h3>
+                        <p>Stay compliant with GDPR, CCPA, and other regulations effortlessly with our built-in tools.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🦠</div>
+                        <h3>Ransomware Defense</h3>
+                        <p>Our platform actively detects and blocks ransomware attacks before they can lock your files.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="video-section">
+            <div class="container">
+                <div class="video-content-wrapper">
+                    <div class="video-column">
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/acijNEErf-c" 
+                                    title="GDPR explained: How the new data protection act could change your life" 
+                                    frameborder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="text-column">
+                        <h2>Understand Data Protection in Minutes</h2>
+                        <p>Regulations like GDPR can be complex. This short video breaks down the essentials, explaining how modern data protection acts can impact your life and business.</p>
+                        <p style="font-size: 0.9em; opacity: 0.8; margin-bottom: 25px;">Video: "GDPR explained" by Channel 4 News</p>
+                        <a href="http://www.youtube.com/watch?v=acijNEErf-c" target="_blank" class="cta-button cta-secondary">Watch on YouTube</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing">
+            <div class="container">
+                <h2>Simple, Transparent Pricing</h2>
+                <p class="billing-cycle">All plans are billed annually.</p>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Starter</h3>
+                        <div class="price">$449 <span>/ Year</span></div>
+                        <p>For individuals and small teams just getting started.</p>
+                        <ul>
+                            <li><b>100 MB</b> Secure Storage</li>
+                            <li>Automated Daily Backups</li>
+                            <li>Email Support</li>
+                            <li>Standard Encryption</li>
+                            <li><b>No Annual Fees</b></li>
+                            <li><b>6-Month Risk-Free Guarantee:</b> Get 70% back if you cancel.</li>
+                        </ul>
+                        <a href="#" class="cta-button cta-secondary">Choose Plan</a>
+                    </div>
+                    <div class="pricing-card popular">
+                        <div class="popular-badge">Most Popular</div>
+                        <h3>Business</h3>
+                        <div class="price">$649 <span>for 3 Years</span></div>
+                        <p class="offer-text">Special Offer!</p>
+                        <p>The perfect solution for growing businesses.</p>
+                        <ul>
+                            <li><b>250 MB</b> Secure Storage</li>
+                            <li>Automated Real-Time Backups</li>
+                            <li>Priority Phone & Email Support</li>
+                            <li>Advanced AES-256 Encryption</li>
+                            <li>Compliance Reporting</li>
+                            <li><b>No Annual Fees</b></li>
+                            <li><b>6-Month Risk-Free Guarantee:</b> Get 70% back if you cancel.</li>
+                        </ul>
+                        <a href="#" class="cta-button">Choose Plan</a>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Enterprise</h3>
+                        <div class="price">$749 <span>5+2 Years</span></div>
+                        <p>Tailored solutions for large-scale organizations.</p>
+                        <ul>
+                            <li>Unlimited Storage</li>
+                            <li>Dedicated Infrastructure</li>
+                            <li>24/7 Dedicated Support</li>
+                            <li>Full Compliance Audits</li>
+                            <li>API Access</li>
+                            <li><b>No Annual Fees</b></li>
+                            <li><b>6-Month Risk-Free Guarantee:</b> Get 70% back if you cancel.</li>
+                        </ul>
+                        <a href="#" class="cta-button cta-secondary">Choose Plan</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="testimonials">
+            <div class="container">
+                <h2>Trusted by Professionals</h2>
+                <p style="max-width: 700px; margin: 0 auto;">Our clients' success stories speak for themselves. Here's what they have to say.</p>
+                <div class="testimonial-marquee-container">
+                    <div class="testimonial-track">
+                        <div class="testimonial-card">
+                            <div class="stars">★★★★★</div>
+                            <blockquote class="testimonial-quote">"SecureSphere made data compliance effortless for our startup. The automated backups give me complete peace of mind. It's a must-have service!"</blockquote>
+                            <cite class="testimonial-author">Sarah M.<span>Small Business Owner</span></cite>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="stars">★★★★★</div>
+                            <blockquote class="testimonial-quote">"The customer support is top-notch. They helped us migrate our entire system seamlessly. The platform is reliable, fast, and incredibly secure."</blockquote>
+                            <cite class="testimonial-author">Mark C.<span>IT Director</span></cite>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="stars">★★★★★</div>
+                            <blockquote class="testimonial-quote">"As a financial consultant, data security is non-negotiable. SecureSphere is the only service I trust with my clients' sensitive information. Highly recommended."</blockquote>
+                            <cite class="testimonial-author">Jessica A.<span>Financial Consultant</span></cite>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="stars">★★★★★</div>
+                            <blockquote class="testimonial-quote">"The API access and dedicated infrastructure allowed us to build custom security workflows. It's powerful, flexible, and robust."</blockquote>
+                            <cite class="testimonial-author">Kevin T.<span>Lead Developer</span></cite>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-column">
+                <h4><img src="Quicken logo.png" alt="Quicken Logo" class="logo-img"></h4>
+                <p>Providing top-tier data protection and peace of mind for businesses worldwide. Your security is our priority.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="https://www.quicken.com/about-us/">About Us</a></li>
+                    <li><a href="https://www.quicken.com/careers">Careers</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="https://www.quicken.com/blog/">Blog</a></li>
+                    <li><a href="https://community.quicken.com/">Community</a></li>
+                    <li><a href="#features">Features</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/" target="_blank" title="Facebook">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.32 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg>
+                    </a>
+                    <a href="https://x.com/" target="_blank" title="Twitter">
+                        <svg viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/" target="_blank" title="LinkedIn">
+                        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="current-year"></span> Quicken Secure. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // CURSOR SPOTLIGHT SCRIPT
+        const spotlight = document.querySelector('.cursor-spotlight');
+        document.addEventListener('mousemove', (e) => {
+            spotlight.style.left = e.clientX + 'px';
+            spotlight.style.top = e.clientY + 'px';
+        });
+        const interactiveElements = document.querySelectorAll('a, button, .feature-card, .pricing-card, iframe, .testimonial-card');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => spotlight.classList.add('interactive'));
+            el.addEventListener('mouseleave', () => spotlight.classList.remove('interactive'));
+        });
+
+        // 7-SECOND TIMED VIDEO PLAYLIST SCRIPT
+        const videoElement = document.getElementById('hero-background-video');
+        if (videoElement) {
+            const videoPlaylist = [
+                'https://videos.pexels.com/video-files/3192364/3192364-hd_1920_1080_25fps.mp4',
+                'https://videos.pexels.com/video-files/7647253/7647253-hd_1920_1080_24fps.mp4',
+                'https://videos.pexels.com/video-files/3198163/3198163-hd_1920_1080_25fps.mp4'
+            ];
+            let currentVideoIndex = 0;
+            function playNextVideoSegment() {
+                videoElement.src = videoPlaylist[currentVideoIndex];
+                videoElement.load();
+                videoElement.play().catch(error => console.log("Autoplay was prevented:", error));
+                currentVideoIndex++;
+                if (currentVideoIndex >= videoPlaylist.length) { currentVideoIndex = 0; }
+                setTimeout(playNextVideoSegment, 7000);
+            }
+            playNextVideoSegment();
+        }
+        
+        // MARQUEE SCRIPT (Handles testimonial marquee)
+        const marqueeTrack = document.querySelector('.testimonial-track');
+        if (marqueeTrack) {
+            const items = Array.from(marqueeTrack.children);
+            items.forEach(item => {
+                const clone = item.cloneNode(true);
+                marqueeTrack.appendChild(clone);
+            });
+        }
+        
+        // Dynamic Year for Footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+
+</body>
+</html>
